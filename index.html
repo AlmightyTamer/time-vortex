@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Vortex — Model Successful</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui-overlay">
+    <div id="top-left">
+      <div class="label blink">CALCULATING COMPLETE</div>
+      <div class="sublabel">TIME VORTEX EQUATION</div>
+      <div class="divider"></div>
+      <div class="data-row"><span class="key">START DATE</span><span class="val">—— ◈ ——</span></div>
+      <div class="data-row"><span class="key">TARGET DATE</span><span class="val">2019 ◈</span></div>
+      <div class="data-row model-success"><span class="key">MODEL SUCCESS</span><span class="val success-val" id="pct">99.987%</span></div>
+    </div>
+
+    <div id="center-text">
+      <div id="model-successful">MODEL SUCCESSFUL</div>
+    </div>
+
+    <div id="bottom-left">
+      <div class="timer" id="timer">04:14:08</div>
+    </div>
+
+    <div id="bottom-right">
+      <div class="hint">DRAG TO ROTATE</div>
+    </div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="vortex.js"></script>
+</body>
+</html>
