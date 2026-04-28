@@ -1,0 +1,151 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #020b18;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  color: #00ffe7;
+}
+
+canvas#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}
+
+#ui-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── TOP LEFT ── */
+#top-left {
+  position: absolute;
+  top: 24px; left: 24px;
+  font-size: clamp(9px, 1.2vw, 13px);
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  text-shadow: 0 0 8px #00ffe7, 0 0 20px #00ffe740;
+}
+
+.label {
+  font-size: clamp(10px, 1.4vw, 14px);
+  font-weight: bold;
+  color: #00ffe7;
+}
+
+.sublabel {
+  color: #00ffe790;
+  font-size: clamp(8px, 1vw, 11px);
+  margin-bottom: 6px;
+}
+
+.divider {
+  width: 160px;
+  height: 1px;
+  background: linear-gradient(90deg, #00ffe760, transparent);
+  margin: 6px 0;
+}
+
+.data-row {
+  display: flex;
+  gap: 12px;
+  color: #00ffe7aa;
+}
+
+.key { color: #00ffe770; }
+.val { color: #00ffe7; }
+
+.model-success { margin-top: 4px; }
+
+.success-val {
+  color: #00ffe7;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-shadow: 0 0 12px #00ffe7, 0 0 30px #00ffe7;
+}
+
+/* ── CENTER TEXT ── */
+#center-text {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+#model-successful {
+  font-size: clamp(18px, 3.5vw, 42px);
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  color: #00ff88;
+  text-shadow:
+    0 0 10px #00ff88,
+    0 0 30px #00ff8880,
+    0 0 60px #00ff8840,
+    0 0 100px #00ff8820;
+  animation: flicker 6s infinite;
+}
+
+/* ── BOTTOM LEFT TIMER ── */
+#bottom-left {
+  position: absolute;
+  bottom: 28px; left: 24px;
+}
+
+.timer {
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  color: #00ffe7;
+  text-shadow: 0 0 10px #00ffe7, 0 0 25px #00ffe760;
+}
+
+/* ── BOTTOM RIGHT HINT ── */
+#bottom-right {
+  position: absolute;
+  bottom: 28px; right: 24px;
+  font-size: clamp(9px, 1.1vw, 12px);
+  letter-spacing: 0.2em;
+  color: #00ffe750;
+  text-shadow: 0 0 8px #00ffe730;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%            { opacity: 0.7; }
+  97%            { opacity: 1; }
+  98%            { opacity: 0.5; }
+  99%            { opacity: 1; }
+}
+
+@keyframes blinkanim {
+  0%, 49%, 100% { opacity: 1; }
+  50%, 99%      { opacity: 0.3; }
+}
+
+.blink { animation: blinkanim 2s infinite; }
+
+/* Scanline vignette overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    ),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%);
+  z-index: 5;
+}
